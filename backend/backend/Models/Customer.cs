@@ -6,10 +6,25 @@
         public required string FirstName { get; set; }
         public required string LastName { get; set; }
         public required string Email { get; set; }
-        public required string HashedPassword { get; set; } = null!;
+        public string? PasswordHash { get; set; }
         public string? Phone { get; set; }
         public string? Address { get; set; }
 
         public List<Order> Orders { get; set; } = new();
+
+
+        public Customer(string firstName, string lastName, string email, string passwordHash, string? phone = null, string? address = null)
+        {
+            FirstName = firstName;
+            LastName = lastName;
+            Email = email;
+            PasswordHash = passwordHash;
+            Phone = phone;
+            Address = address;
+        }
+
+        public Customer()
+        {
+        }
     }
 }
