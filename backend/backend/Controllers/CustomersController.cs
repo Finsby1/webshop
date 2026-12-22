@@ -41,7 +41,7 @@ namespace backend.Controllers
 
         // DELETE: CustomersController/DeleteCustomer/id
         [HttpDelete("/customers/{id}")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteCustomer([FromRoute] int id)
         {
@@ -50,7 +50,7 @@ namespace backend.Controllers
             {
                 return NotFound();
             }
-            return Ok();
+            return NoContent();
         }
     }
 }
