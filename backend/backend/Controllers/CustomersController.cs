@@ -15,13 +15,13 @@ namespace backend.Controllers
             _customerService = customerService;
         }
 
-        // GET: CustomersController/GetCustomerById/5
-        [HttpGet("{id}")]
+        // GET: CustomersController/GetCustomerById/id
+        [HttpGet("/customers/{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetCustomerById([FromBody] GetCustomerRequest request)
+        public async Task<IActionResult> GetCustomerById([FromRoute] int id)
         {
-            Customer? customer = await _customerService.GetCustomerByIdAsync(request.Id);
+            Customer? customer = await _customerService.GetCustomerByIdAsync(id);
             if (customer == null)
             {
                 return NotFound();
@@ -35,50 +35,22 @@ namespace backend.Controllers
         public async Task<IActionResult> CreateCustomer([FromBody] CreateCustomerRequest request)
         {
             Customer newCustomer = await _customerService.CreateCustomerAsync(request);
-            return CreatedAtAction(nameof(CreateCustomerResponse), new { id = newCustomer.Id }, newCustomer);
+            return CreatedAtAction(nameof(GetCustomerById), new { id = newCustomer.Id }, newCustomer);
         }
 
 
-        // GET: CustomersController/Edit/5
-        public ActionResult Edit(int id)
+        // DELETE: CustomersController/DeleteCustomer/id
+        [HttpDelete("/customers/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteCustomer([FromRoute] int id)
         {
-            return View();
-        }
-
-        // POST: CustomersController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
+            Customer? customer = await _customerService.DeleteCustomerAsync(id);
+            if (customer == null)
             {
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: CustomersController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: CustomersController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            return Ok();
         }
     }
 }

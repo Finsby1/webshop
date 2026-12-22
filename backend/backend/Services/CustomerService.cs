@@ -19,7 +19,12 @@ namespace backend.Services
         
         public async Task<Customer?> GetCustomerByIdAsync(int id)
         {
-            return await _context.Customers.FindAsync(id);
+            Customer? customer = await _context.Customers.FindAsync(id);
+            if (customer == null)
+            {
+                throw new ArgumentException("Customer not found");
+            }
+            return customer;
         }
 
         public async Task<Customer> CreateCustomerAsync(CreateCustomerRequest request)
@@ -37,6 +42,18 @@ namespace backend.Services
             _context.Customers.Add(newCustomer);
             await _context.SaveChangesAsync();
             return newCustomer;
+        }
+
+        public async Task<Customer> DeleteCustomerAsync(int id)
+        {
+            var customer = await _context.Customers.FindAsync(id);
+            if (customer == null)
+            {
+                throw new ArgumentException("Customer not found");
+            }
+            _context.Customers.Remove(customer);
+            await _context.SaveChangesAsync();
+            return customer;
         }
     }
 }

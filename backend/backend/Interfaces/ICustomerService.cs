@@ -8,5 +8,7 @@ namespace backend.Interfaces
         public Task<Customer> CreateCustomerAsync(CreateCustomerRequest request);
 
         public Task<Customer?> GetCustomerByIdAsync(int id);
+
+        public Task<Customer> DeleteCustomerAsync(int id);
     }
 }
