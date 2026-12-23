@@ -44,6 +44,26 @@ namespace backend.Services
             return newCustomer;
         }
 
+        public async Task<Customer?> UpdateCustomerAsync(int id, UpdateCustomerRequest request)
+        {
+            var customer = await _context.Customers.FindAsync(id);
+            if (customer == null)
+            {
+                throw new ArgumentException("Customer not found");
+            }
+            customer.FirstName = request.FirstName;
+            customer.LastName = request.LastName;
+            customer.Email = request.Email;
+            customer.Phone = request.Phone;
+            customer.Address = request.Address;
+            if (!string.IsNullOrEmpty(request.Password))
+            {
+                customer.PasswordHash = _passwordHasher.HashPassword(customer, request.Password);
+            }
+            await _context.SaveChangesAsync();
+            return customer;
+        }
+
         public async Task<Customer> DeleteCustomerAsync(int id)
         {
             var customer = await _context.Customers.FindAsync(id);

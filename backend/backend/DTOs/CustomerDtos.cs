@@ -21,5 +21,14 @@
             string? Phone,
             string? Address
         );
+
+        public record UpdateCustomerRequest(
+            string FirstName,
+            string LastName,
+            string Email,
+            string? Phone,
+            string? Address,
+            string Password
+        );
     }
 }
