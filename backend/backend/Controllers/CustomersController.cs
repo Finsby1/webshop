@@ -38,6 +38,19 @@ namespace backend.Controllers
             return CreatedAtAction(nameof(GetCustomerById), new { id = newCustomer.Id }, newCustomer);
         }
 
+        // PUT: CustomersController/UpdateCustomer/id
+        [HttpPut("/customers/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> UpdateCustomer([FromRoute] int id, [FromBody] UpdateCustomerRequest request)
+        {
+            Customer? customer = await _customerService.UpdateCustomerAsync(id, request);
+            if (customer == null)
+            {
+                return NotFound();
+            }
+            return Ok(customer);
+        }
 
         // DELETE: CustomersController/DeleteCustomer/id
         [HttpDelete("/customers/{id}")]
