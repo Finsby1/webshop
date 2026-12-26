@@ -38,5 +38,13 @@ namespace backend.Services
             }
             return item;
         }
+
+        public async Task<Item> DeleteItemAsync(int id)
+        {
+            Item? item = await GetItemByIdAsync(id);
+            _context.Items.Remove(item);
+            await _context.SaveChangesAsync();
+            return item;
+        }
     }
 }

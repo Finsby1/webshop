@@ -30,14 +30,30 @@ namespace backend.Controllers
         // GET: ItemsController/GetItemById/id
         [HttpGet("/items/{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetItemById(int id)
+        public async Task<IActionResult> GetItemById([FromRoute] int id)
         {
-            Item? item = await _itemService.GetItemByIdAsync(id);
-            if (item == null)
+            Item? newItem = await _itemService.GetItemByIdAsync(id);
+            if (newItem == null)
             {
                 return NotFound();
             }
-            return Ok(item);
+            return Ok(newItem);
+        }
+
+        // DELETE: ItemsController/DeleteItem/id
+        [HttpDelete("/items/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteItem([FromRoute] int id)
+        {
+            Item deletedItem = await _itemService.DeleteItemAsync(id);
+
+            if (deletedItem == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(deletedItem);
         }
     }
 }
