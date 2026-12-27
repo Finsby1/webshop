@@ -9,6 +9,8 @@ namespace backend.Interfaces
 
         public Task<Item?> GetItemByIdAsync(int id);
 
+        public Task<Item> UpdateItemAsync(int id, UpdateItemRequest request);
+
         public Task<Item> DeleteItemAsync(int id);
     }
 }

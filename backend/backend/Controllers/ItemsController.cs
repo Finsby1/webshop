@@ -40,9 +40,23 @@ namespace backend.Controllers
             return Ok(newItem);
         }
 
+        // PUT: ItemsController/UpdateItem/id
+        [HttpPut("/items/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> UpdateItem([FromRoute] int id, [FromBody] UpdateItemRequest request)
+        {
+            Item? updatedItem = await _itemService.UpdateItemAsync(id, request);
+            if (updatedItem == null)
+            {
+                return NotFound();
+            }
+            return Ok(updatedItem);
+        }
+
         // DELETE: ItemsController/DeleteItem/id
         [HttpDelete("/items/{id}")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteItem([FromRoute] int id)
         {
@@ -53,7 +67,7 @@ namespace backend.Controllers
                 return NotFound();
             }
 
-            return Ok(deletedItem);
+            return NoContent();
         }
     }
 }

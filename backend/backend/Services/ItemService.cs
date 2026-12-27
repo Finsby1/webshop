@@ -39,6 +39,22 @@ namespace backend.Services
             return item;
         }
 
+        public async Task<Item> UpdateItemAsync(int id, UpdateItemRequest request)
+        {
+            Item? item = await GetItemByIdAsync(id);
+            if (item == null)
+            {
+                throw new ArgumentException("Item not found");
+            }
+            item.Name = request.Name;
+            item.Description = request.Description;
+            item.Price = request.Price;
+            item.Stock = request.Stock ?? 0;
+            _context.Items.Update(item);
+            await _context.SaveChangesAsync();
+            return item;
+        }
+
         public async Task<Item> DeleteItemAsync(int id)
         {
             Item? item = await GetItemByIdAsync(id);
